@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BioClick · Class 11 Biology</title>
+<meta name="description" content="Class 11 Biology notes, clickable NCERT diagrams, and NEET practice questions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--o:#FF6A00;--k:#000;--w:#fff;--soft:#FFE6D1;--sh:var(--k);
+--head:'Bricolage Grotesque','Arial Black',Impact,sans-serif;--body:'Figtree',system-ui,-apple-system,'Segoe UI',Arial,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;font-family:var(--body);font-size:1.05rem;line-height:1.6;color:var(--k);background:var(--w)}
+h1,h2,h3{font-family:var(--head);line-height:1.05;margin:0}
+a{color:inherit}
+:focus-visible{outline:4px solid var(--o);outline-offset:3px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+section{padding:72px 0}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:var(--k);color:var(--w);border-bottom:4px solid var(--o)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;flex-wrap:wrap}
+.logo{font-family:var(--head);font-weight:800;font-size:1.4rem;text-decoration:none}
+.logo b{color:var(--o)}
+nav ul{display:flex;gap:6px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav ul a{display:block;padding:6px 14px;border-radius:99px;text-decoration:none;font-weight:700}
+nav ul a:hover{background:var(--o);color:var(--k)}
+
+/* hero */
+.hero{background:var(--k);color:var(--w);padding:80px 0 96px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(2.6rem,8vw,5.6rem);font-weight:800;max-width:11ch}
+.hero h1 span{color:var(--o)}
+.hero p{max-width:46ch;font-size:1.2rem;margin:22px 0 30px}
+.blob{position:absolute;right:-90px;top:-70px;width:340px;height:340px;background:var(--o);border-radius:58% 42% 61% 39%/45% 55% 45% 55%;animation:morph 9s ease-in-out infinite alternate}
+.blob.two{right:auto;left:-140px;top:auto;bottom:-190px;width:300px;height:300px;background:var(--w);opacity:.08;animation-duration:12s}
+@keyframes morph{to{border-radius:40% 60% 39% 61%/60% 40% 60% 40%;transform:rotate(25deg)}}
+.btn{display:inline-block;font:700 1.05rem var(--body);background:var(--o);color:var(--k);border:3px solid var(--k);border-radius:14px;padding:12px 22px;text-decoration:none;cursor:pointer;box-shadow:5px 5px 0 var(--w);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--w)}
+.btn:active{transform:translate(4px,4px);box-shadow:1px 1px 0 var(--w)}
+.btn.alt{background:var(--w);margin-left:8px}
+.hero .wrap{position:relative;z-index:1}
+.stats{display:flex;gap:14px;flex-wrap:wrap;margin-top:44px}
+.stats div{border:3px solid var(--o);border-radius:14px;padding:8px 16px;font-weight:700}
+.stats b{color:var(--o);font-size:1.4rem;font-family:var(--head)}
+
+/* headings */
+.sec-h{font-size:clamp(2rem,5vw,3.2rem);font-weight:800;margin-bottom:10px}
+.sec-p{max-width:56ch;margin:0 0 32px}
+
+/* notes */
+#notes{background:var(--w)}
+.search{width:100%;max-width:420px;font:600 1rem var(--body);padding:12px 16px;border:3px solid var(--k);border-radius:14px;box-shadow:5px 5px 0 var(--o);margin-bottom:30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:26px}
+.card{background:var(--w);color:var(--k);border:3px solid var(--k);border-radius:18px;box-shadow:7px 7px 0 var(--sh);padding:20px;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translate(-3px,-3px);box-shadow:10px 10px 0 var(--sh)}
+.tag{display:inline-block;background:var(--o);border:2px solid var(--k);border-radius:99px;padding:1px 12px;font-weight:700;font-size:.85rem;margin-bottom:10px}
+.card h3{font-size:1.45rem;margin-bottom:8px}
+.card ul{margin:8px 0 0;padding-left:20px}
+.card li{margin:4px 0}
+.card details summary{cursor:pointer;font-weight:700;color:var(--o);-webkit-text-stroke:.2px var(--k)}
+.empty{font-weight:700}
+
+/* diagrams */
+#diagrams{background:var(--o)}
+#diagrams .card{background:var(--w)}
+.dg{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:34px}
+.dg svg{width:100%;height:auto;display:block;background:var(--soft);border:3px solid var(--k);border-radius:14px}
+.part{fill:var(--w);stroke:var(--k);stroke-width:3;cursor:pointer;transition:fill .15s,stroke .15s,transform .15s;transform-box:fill-box;transform-origin:center}
+.part:hover{fill:var(--soft)}
+.part.ln{fill:none;stroke-width:8;stroke-linecap:round;pointer-events:stroke}
+.part.ln:hover{stroke:var(--o)}
+.part.active{fill:var(--o)}
+.part.ln.active{stroke:var(--o);fill:none}
+.part:focus-visible{outline:none;stroke:var(--o);stroke-width:5}
+.info{margin-top:16px;background:var(--k);color:var(--w);border-radius:14px;padding:14px 18px;min-height:88px}
+.info b{display:block;font-family:var(--head);font-size:1.5rem;color:var(--o)}
+.hint{font-weight:700;margin:12px 0 0}
+
+/* questions */
+#questions{background:var(--k);color:var(--w);--sh:var(--o)}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.tab{font:700 1rem var(--body);background:var(--k);color:var(--w);border:3px solid var(--w);border-radius:99px;padding:8px 20px;cursor:pointer}
+.tab[aria-pressed=true]{background:var(--o);color:var(--k);border-color:var(--o)}
+.q{width:100%;text-align:left;font:inherit;background:var(--w);color:var(--k);border:3px solid var(--w);border-radius:18px;box-shadow:6px 6px 0 var(--o);padding:18px 20px;margin-bottom:22px;cursor:pointer;display:block;transition:transform .12s,box-shadow .12s}
+.q:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--o)}
+.q .qt{font-weight:700;font-size:1.12rem;display:flex;justify-content:space-between;gap:14px}
+.q .qt i{font-style:normal;color:var(--o);font-family:var(--head);font-size:1.6rem;line-height:1;transition:transform .2s}
+.q[aria-expanded=true] .qt i{transform:rotate(45deg)}
+.ans{display:none;margin-top:12px;padding:12px 16px;background:var(--soft);border-left:8px solid var(--o);border-radius:8px}
+.q[aria-expanded=true] .ans{display:block;animation:pop .25s ease-out}
+@keyframes pop{from{transform:scale(.96);opacity:0}}
+.q small{display:inline-block;background:var(--k);color:var(--w);border-radius:99px;padding:0 10px;font-weight:700;margin-bottom:8px}
+.q small.neet{background:var(--o);color:var(--k)}
+
+footer{background:var(--o);border-top:4px solid var(--k);padding:26px 0;text-align:center;font-weight:700}
+@media(max-width:560px){section{padding:52px 0}.btn.alt{margin:14px 0 0}.blob{width:220px;height:220px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav>
+ <div class="wrap">
+  <a class="logo" href="#top">Bio<b>Click</b></a>
+  <ul>
+   <li><a href="#notes">Notes</a></li>
+   <li><a href="#diagrams">Diagrams</a></li>
+   <li><a href="#questions">Questions</a></li>
+  </ul>
+ </div>
+</nav>
+
+<header class="hero" id="top">
+ <div class="blob"></div><div class="blob two"></div>
+ <div class="wrap">
+  <h1>Class 11 Biology, <span>one click</span> at a time.</h1>
+  <p>My notes, NCERT diagrams you can tap, and NEET questions that hide their answers until you’re ready.</p>
+  <a class="btn" href="#diagrams">Tap a diagram</a><a class="btn alt" href="#questions">Try a question</a>
+  <div class="stats">
+   <div><b id="sNotes">0</b> notes</div>
+   <div><b id="sDiag">2</b> diagrams</div>
+   <div><b id="sQ">0</b> questions</div>
+  </div>
+ </div>
+</header>
+
+<section id="notes">
+ <div class="wrap">
+  <h2 class="sec-h">Notes</h2>
+  <p class="sec-p">Short, exam-ready points. Search by topic or word.</p>
+  <input class="search" id="search" type="search" placeholder="Search notes (try “mitochondria”)" aria-label="Search notes">
+  <div class="grid" id="noteGrid"></div>
+  <p class="empty" id="noNotes" hidden>No notes match that search yet.</p>
+ </div>
+</section>
+
+<section id="diagrams">
+ <div class="wrap">
+  <h2 class="sec-h">Tap the parts</h2>
+  <p class="sec-p">Click or tap any part of a diagram to see its name and what it does.</p>
+  <div class="dg">
+
+   <div class="card">
+    <h3>Animal cell</h3>
+    <svg id="cell" viewBox="0 0 400 300" role="group" aria-label="Animal cell diagram">
+     <ellipse class="part" data-name="Cytoplasm" data-info="The jelly-like fluid inside the cell membrane. It holds all the organelles and is where many reactions, like glycolysis, take place." cx="200" cy="150" rx="178" ry="128" tabindex="0" role="button"/>
+     <ellipse class="part" data-name="Plasma membrane" data-info="The thin outer boundary of the cell, made of lipids and proteins (fluid mosaic model). It is selectively permeable and controls what enters and leaves." cx="200" cy="150" rx="184" ry="134" fill="none" style="fill:none;stroke-width:9;pointer-events:stroke" tabindex="0" role="button"/>
+     <circle class="part" data-name="Nucleus" data-info="Contains the chromatin (DNA with proteins) and controls the cell’s activities. It is surrounded by a double-layered nuclear envelope with pores." cx="200" cy="140" r="55" tabindex="0" role="button"/>
+     <circle class="part" data-name="Nucleolus" data-info="A dense, non-membrane-bound spot inside the nucleus. It is the site of rRNA synthesis and ribosome assembly." cx="212" cy="132" r="16" tabindex="0" role="button"/>
+     <ellipse class="part" data-name="Mitochondrion" data-info="The powerhouse of the cell. It has a double membrane, and its inner folds (cristae) are where most ATP is made." cx="95" cy="115" rx="30" ry="15" transform="rotate(-30 95 115)" tabindex="0" role="button"/>
+     <ellipse class="part" data-name="Mitochondrion" data-info="The powerhouse of the cell. It has a double membrane, and its inner folds (cristae) are where most ATP is made." cx="305" cy="215" rx="30" ry="15" transform="rotate(25 305 215)" tabindex="0" role="button"/>
+     <path class="part ln" data-name="Endoplasmic reticulum" data-info="A network of membrane-bound tubes and sacs. Rough ER (with ribosomes) makes proteins; smooth ER makes lipids and detoxifies." d="M268 95 q28-8 30 18 t-8 34 t20 28" tabindex="0" role="button"/>
+     <path class="part ln" data-name="Golgi apparatus" data-info="A stack of flattened sacs (cisternae). It modifies, sorts and packs proteins and lipids into vesicles for delivery." d="M80 215 q30-14 60 0 M84 229 q30-14 60 0 M88 243 q30-14 60 0" tabindex="0" role="button"/>
+     <circle class="part" data-name="Lysosome" data-info="A membrane-bound sac full of digestive enzymes. It breaks down worn-out organelles and foreign material, so it is called the ‘suicide bag’." cx="318" cy="105" r="11" tabindex="0" role="button"/>
+     <circle class="part" data-name="Ribosome" data-info="Tiny, non-membrane-bound particles of rRNA and protein, the site of protein synthesis. They are 80S in eukaryotes." cx="262" cy="170" r="6" tabindex="0" role="button"/>
+     <g class="part" data-name="Centrosome" data-info="Found near the nucleus in animal cells. It has two centrioles at right angles and organises the spindle fibres during cell division." tabindex="0" role="button" style="stroke-width:0;fill:none">
+      <rect x="190" y="228" width="30" height="9" rx="3" style="fill:#000"/><rect x="200" y="238" width="9" height="30" rx="3" style="fill:#000"/>
+     </g>
+    </svg>
+    <div class="info" id="cellInfo" aria-live="polite"><b>Pick a part</b>Tap the nucleus, mitochondria, Golgi… anything.</div>
+   </div>
+
+   <div class="card">
+    <h3>Neuron</h3>
+    <svg id="neuron" viewBox="0 0 400 300" role="group" aria-label="Neuron diagram">
+     <path class="part ln" data-name="Dendrites" data-info="Short, branched fibres that receive impulses from other neurons and carry them towards the cell body." d="M70 125 L30 80 M60 140 L15 130 M60 165 L18 205 M75 178 L55 235 M85 115 L75 60" tabindex="0" role="button"/>
+     <circle class="part" data-name="Cell body (cyton)" data-info="Contains the cytoplasm, the nucleus and Nissl’s granules (rough ER with ribosomes). It is the control centre of the neuron." cx="100" cy="150" r="40" tabindex="0" role="button"/>
+     <circle class="part" data-name="Nucleus" data-info="Holds the neuron’s DNA and directs its activities." cx="100" cy="150" r="15" tabindex="0" role="button"/>
+     <rect class="part" data-name="Axon" data-info="A long fibre that carries the nerve impulse away from the cell body towards other neurons, muscles or glands." x="138" y="144" width="215" height="12" style="fill:#000" tabindex="0" role="button"/>
+     <rect class="part" data-name="Myelin sheath" data-info="A fatty insulating layer around many axons, made by Schwann cells. It speeds up impulse conduction." x="150" y="132" width="42" height="36" rx="14" tabindex="0" role="button"/>
+     <rect class="part" data-name="Myelin sheath" data-info="A fatty insulating layer around many axons, made by Schwann cells. It speeds up impulse conduction." x="208" y="132" width="42" height="36" rx="14" tabindex="0" role="button"/>
+     <rect class="part" data-name="Myelin sheath" data-info="A fatty insulating layer around many axons, made by Schwann cells. It speeds up impulse conduction." x="266" y="132" width="42" height="36" rx="14" tabindex="0" role="button"/>
+     <rect class="part" data-name="Node of Ranvier" data-info="The gap between two myelin segments where the axon is exposed. The impulse jumps from node to node (saltatory conduction), which is much faster." x="192" y="138" width="16" height="24" style="fill:#FFE6D1;stroke-width:2" tabindex="0" role="button"/>
+     <rect class="part" data-name="Node of Ranvier" data-info="The gap between two myelin segments where the axon is exposed. The impulse jumps from node to node (saltatory conduction), which is much faster." x="250" y="138" width="16" height="24" style="fill:#FFE6D1;stroke-width:2" tabindex="0" role="button"/>
+     <path class="part ln" data-name="Axon terminals" data-info="The branched ends of the axon. Their swollen tips (synaptic knobs) hold vesicles of neurotransmitter, released at the synapse." d="M353 150 L380 110 M353 150 L388 150 M353 150 L380 190" tabindex="0" role="button"/>
+     <circle class="part" data-name="Synaptic knob" data-info="The swollen tip of an axon terminal. It releases neurotransmitters into the synaptic cleft to pass the signal on." cx="383" cy="106" r="9" tabindex="0" role="button"/>
+     <circle class="part" data-name="Synaptic knob" data-info="The swollen tip of an axon terminal. It releases neurotransmitters into the synaptic cleft to pass the signal on." cx="393" cy="150" r="9" tabindex="0" role="button"/>
+     <circle class="part" data-name="Synaptic knob" data-info="The swollen tip of an axon terminal. It releases neurotransmitters into the synaptic cleft to pass the signal on." cx="383" cy="194" r="9" tabindex="0" role="button"/>
+    </svg>
+    <div class="info" id="neuronInfo" aria-live="polite"><b>Pick a part</b>Tap the axon, myelin sheath, or a node of Ranvier.</div>
+   </div>
+
+  </div>
+ </div>
+</section>
+
+<section id="questions">
+ <div class="wrap">
+  <h2 class="sec-h">Questions</h2>
+  <p class="sec-p">Think first, then tap the question to see the answer.</p>
+  <div class="tabs">
+   <button class="tab" data-f="all" aria-pressed="true">All</button>
+   <button class="tab" data-f="NCERT" aria-pressed="false">NCERT</button>
+   <button class="tab" data-f="NEET" aria-pressed="false">NEET</button>
+   <button class="tab" id="rand" aria-pressed="false">Surprise me</button>
+  </div>
+  <div id="qList"></div>
+ </div>
+</section>
+
+<footer>Made by a Class 11 student on the way to NEET. Keep learning!</footer>
+
+<script>
+/* ====== EDIT HERE TO ADD YOUR OWN CONTENT ======
+   NOTES:     { tag, title, points: [..] }
+   QUESTIONS: { type: 'NCERT' or 'NEET', q: 'question', a: 'answer' }
+   Add a new object, put a comma after the one before it, save, and refresh. */
+const NOTES = [
+ {tag:'Cell', title:'Cell: The Unit of Life', points:[
+  'Cell theory: all living things are made of cells, and cells come from pre-existing cells.',
+  'Prokaryotes have no membrane-bound nucleus and have 70S ribosomes.',
+  'Eukaryotes have a true nucleus and membrane-bound organelles, with 80S ribosomes.',
+  'Mitochondria and chloroplasts are semi-autonomous: they have their own DNA and 70S ribosomes.']},
+ {tag:'Cell', title:'Cell Cycle and Cell Division', points:[
+  'Interphase = G1, S (DNA replication) and G2. M phase is the actual division.',
+  'Mitosis stages: prophase, metaphase, anaphase, telophase.',
+  'Meiosis I is reductional; meiosis II is like mitosis. Crossing over happens in pachytene.']},
+ {tag:'Plants', title:'Photosynthesis in Higher Plants', points:[
+  'Light reaction happens in the thylakoids and makes ATP and NADPH.',
+  'Dark reaction (Calvin cycle) happens in the stroma and fixes CO₂.',
+  'C₃ plants: first stable product is 3-PGA, and RuBisCO is the carboxylating enzyme.',
+  'C₄ plants: first stable product is OAA (4-carbon), and they show Kranz anatomy.']},
+ {tag:'Kingdoms', title:'Biological Classification', points:[
+  'Five kingdom system by R.H. Whittaker (1969): Monera, Protista, Fungi, Plantae, Animalia.',
+  'Monera includes bacteria, with cell walls of peptidoglycan.',
+  'Fungal cell walls are made of chitin.']},
+ {tag:'Humans', title:'Neural Control and Coordination', points:[
+  'A neuron has dendrites, a cell body and an axon.',
+  'Nodes of Ranvier let the impulse jump along myelinated axons (saltatory conduction).',
+  'Resting potential: inside is negative, outside is positive.']}
+];
+const QUESTIONS = [
+ {type:'NCERT', q:'Who proposed the fluid mosaic model of the plasma membrane?', a:'Singer and Nicolson, in 1972.'},
+ {type:'NCERT', q:'Who first saw and named the cell, and in what material?', a:'Robert Hooke, in 1665, in a thin slice of cork.'},
+ {type:'NCERT', q:'Which organelle is called the powerhouse of the cell, and why?', a:'The mitochondrion, because most of the cell’s ATP is made there by oxidative phosphorylation.'},
+ {type:'NCERT', q:'What is the cell wall of bacteria made of?', a:'Peptidoglycan (a sugar-and-amino-acid polymer).'},
+ {type:'NEET', q:'In which phase of the cell cycle does DNA replication occur?', a:'S phase of interphase.'},
+ {type:'NEET', q:'At which stage of meiotic prophase I does crossing over occur?', a:'Pachytene.'},
+ {type:'NEET', q:'Name the primary CO₂ acceptor and the enzyme in C₃ plants.', a:'The acceptor is RuBP (ribulose bisphosphate) and the enzyme is RuBisCO.'},
+ {type:'NEET', q:'Why is conduction faster in myelinated axons?', a:'The impulse jumps from one node of Ranvier to the next (saltatory conduction), instead of travelling along the whole membrane.'},
+ {type:'NEET', q:'Which cell organelles contain their own DNA and 70S ribosomes?', a:'Mitochondria and chloroplasts.'}
+];
+
+/* ----- notes ----- */
+const grid=document.getElementById('noteGrid'), none=document.getElementById('noNotes');
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function drawNotes(term=''){
+ const t=term.trim().toLowerCase();
+ const list=NOTES.filter(n=>(n.title+' '+n.tag+' '+n.points.join(' ')).toLowerCase().includes(t));
+ grid.innerHTML=list.map(n=>`<article class="card"><span class="tag">${esc(n.tag)}</span><h3>${esc(n.title)}</h3>
+  <details><summary>Show key points</summary><ul>${n.points.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></details></article>`).join('');
+ none.hidden=list.length>0;
+}
+document.getElementById('search').addEventListener('input',e=>drawNotes(e.target.value));
+drawNotes();
+
+/* ----- diagrams ----- */
+function bind(svgId,infoId){
+ const svg=document.getElementById(svgId), box=document.getElementById(infoId);
+ const parts=[...svg.querySelectorAll('.part')];
+ function pick(el){
+  parts.forEach(p=>p.classList.remove('active'));
+  parts.filter(p=>p.dataset.name===el.dataset.name).forEach(p=>p.classList.add('active'));
+  box.innerHTML='<b></b><span></span>';
+  box.firstChild.textContent=el.dataset.name;
+  box.lastChild.textContent=el.dataset.info;
+ }
+ parts.forEach(p=>{
+  p.addEventListener('click',e=>{e.stopPropagation();pick(p)});
+  p.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(p)}});
+ });
+}
+bind('cell','cellInfo'); bind('neuron','neuronInfo');
+
+/* ----- questions ----- */
+const list=document.getElementById('qList');
+let filter='all';
+function drawQs(){
+ const shown=QUESTIONS.filter(x=>filter==='all'||x.type===filter);
+ list.innerHTML=shown.map(x=>`<button class="q" aria-expanded="false"><small class="${x.type==='NEET'?'neet':''}">${x.type}</small>
+  <div class="qt"><span>${esc(x.q)}</span><i aria-hidden="true">+</i></div><div class="ans"><b>Answer:</b> ${esc(x.a)}</div></button>`).join('');
+}
+list.addEventListener('click',e=>{
+ const q=e.target.closest('.q'); if(!q)return;
+ q.setAttribute('aria-expanded',q.getAttribute('aria-expanded')==='true'?'false':'true');
+});
+document.querySelectorAll('.tab[data-f]').forEach(b=>b.addEventListener('click',()=>{
+ filter=b.dataset.f;
+ document.querySelectorAll('.tab[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ drawQs();
+}));
+document.getElementById('rand').addEventListener('click',()=>{
+ const qs=[...list.querySelectorAll('.q')]; if(!qs.length)return;
+ qs.forEach(q=>q.setAttribute('aria-expanded','false'));
+ const q=qs[Math.floor(Math.random()*qs.length)];
+ q.setAttribute('aria-expanded','true'); q.scrollIntoView({behavior:'smooth',block:'center'});
+});
+drawQs();
+
+/* ----- hero counters ----- */
+document.getElementById('sNotes').textContent=NOTES.length;
+document.getElementById('sQ').textContent=QUESTIONS.length;
+document.getElementById('sDiag').textContent=document.querySelectorAll('.dg svg').length;
+</script>
+</body>
+</html>
